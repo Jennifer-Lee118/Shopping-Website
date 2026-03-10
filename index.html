@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>購物平台（頁籤版）</title>
+    <style>
+        body {
+            font-family: Arial, "微軟正黑體", sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 16px;
+            background-color: #f7f7f7;
+        }
+        h1 {
+            text-align: center;
+        }
+
+        /* 頁籤列 */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 16px;
+            background-color: #fff;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            cursor: pointer;
+            font-weight: bold;
+            border-right: 1px solid #eee;
+            background-color: #f5f5f5;
+        }
+        .tab:last-child {
+            border-right: none;
+        }
+        .tab.active {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        /* 內容區塊 */
+        .tab-content {
+            display: none;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 首頁圖片樣式：四個商品卡片 */
+        .home-banner {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .product-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .product-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .product-text {
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        /* 表單樣式 */
+        form {
+            margin-top: 8px;
+        }
+        .form-row {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        button {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 8px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .summary {
+            margin-top: 24px;
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        /* 查詢結果表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1></h1>
+
+    <!-- 頁籤列 -->
+    <div class="tabs">
+        <div class="tab active" data-tab="home">首頁</div>
+        <div class="tab" data-tab="order">下訂單</div>
+        <div class="tab" data-tab="info">訂單說明</div>
+        <div class="tab" data-tab="query">查詢訂單</div>
+    </div>
+
+    <!-- 頁籤內容：首頁 -->
+    <div id="home" class="tab-content active">
+        <h2>歡迎來到購物平台</h2>
+
+        <!-- 首頁圖片區：四個商品 -->
+        <div class="home-banner">
+            <div class="product-item">
+                <img src="banner.png" alt="哥吉拉1">
+                <div class="product-text">
+                    哥吉拉1<br>
+                    NT$20000
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="banner2.png" alt="哥吉拉2">
+                <div class="product-text">
+                    哥吉拉2<br>
+                    NT$20000
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="banner3.png" alt="哥吉拉3">
+                <div class="product-text">
+                    哥吉拉3<br>
+                    NT$20000
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="banner4.png" alt="哥吉拉4">
+                <div class="product-text">
+                    哥吉拉4<br>
+                    NT$20000
+                </div>
+            </div>
+        </div>
+
+        <p>點上方「下訂單」即可切換到訂單頁面。</p>
+    </div>
+
+    <!-- 頁籤內容：下訂單 -->
+    <div id="order" class="tab-content">
+        <h2>下訂單</h2>
+        <form id="orderForm">
+            <!-- 項目 -->
+            <div class="form-row">
+                <label for="item">項目</label>
+                <select id="item" name="item" required>
+                    <option value="">請選擇商品</option>
+                    <option value="哥吉拉1">哥吉拉1</option>
+                    <option value="哥吉拉2">哥吉拉2</option>
+                    <option value="哥吉拉3">哥吉拉3</option>
+                    <option value="哥吉拉4">哥吉拉4</option>
+                </select>
+            </div>
+
+            <!-- 數量 -->
+            <div class="form-row">
+                <label for="quantity">數量</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+            </div>
+
+            <!-- 姓名 -->
+            <div class="form-row">
+                <label for="customerName">姓名</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="請輸入姓名"
+                    required
+                >
+            </div>
+
+            <!-- 電話 -->
+            <div class="form-row">
+                <label for="phone">電話</label>
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    placeholder="請輸入聯絡電話"
+                    required
+                >
+            </div>
+
+            <!-- 運送地址 -->
+            <div class="form-row">
+                <label for="address">運送地址</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="請輸入完整地址"
+                    required
+                ></textarea>
+            </div>
+
+            <!-- 按鈕區 -->
+            <button type="submit">送出訂單</button>
+            <button type="button" id="clearOrder">清除</button>
+        </form>
+
+        <div id="result" class="summary" style="display: none;">
+            <h3>訂單確認</h3>
+            <p id="resultText"></p>
+        </div>
+    </div>
+
+    <!-- 頁籤內容：訂單說明 -->
+    <div id="info" class="tab-content">
+        <h2>訂單說明</h2>
+        <p></p>
+        <ul>
+            <li>運送方式與時間</li>
+            <li>付款方式</li>
+            <li>退換貨政策</li>
+        </ul>
+    </div>
+
+    <!-- 頁籤內容：查詢訂單 -->
+    <div id="query" class="tab-content">
+        <h2>查詢訂單</h2>
+        <form id="queryForm">
+            <div class="form-row">
+                <label for="queryPhone">電話</label>
+                <input
+                    type="text"
+                    id="queryPhone"
+                    name="queryPhone"
+                    placeholder="請輸入下單時的電話"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+                <label for="queryName">姓名</label>
+                <input
+                    type="text"
+                    id="queryName"
+                    name="queryName"
+                    placeholder="請輸入下單時的姓名"
+                    required
+                >
+            </div>
+
+            <button type="submit">查詢</button>
+            <button type="button" id="clearQuery">清除查詢</button>
+        </form>
+
+        <div id="queryResult" class="summary" style="display: none;">
+            <h3>查詢結果</h3>
+            <div id="queryResultText"></div>
+        </div>
+    </div>
+
+    <script>
+        // 使用陣列記錄所有訂單，nextOrderId 用來產生訂單編號
+        const orders = [];
+        let nextOrderId = 1;
+
+        // 1. 頁籤切換邏輯
+        const tabs = document.querySelectorAll('.tab');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.getAttribute('data-tab');
+
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // 2. 下訂單表單送出邏輯
+        const form = document.getElementById("orderForm");
+        const resultDiv = document.getElementById("result");
+        const resultText = document.getElementById("resultText");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const item = document.getElementById("item").value;
+            const quantity = document.getElementById("quantity").value;
+            const name = document.getElementById("customerName").value;
+            const phone = document.getElementById("phone").value;
+            const address = document.getElementById("address").value;
+
+            if (!item || !quantity || !name || !phone || !address) {
+                alert("請完整填寫所有欄位！");
+                return;
+            }
+
+            // 產生訂單編號（簡單版）
+            const orderId = "O" + String(nextOrderId).padStart(4, "0");
+            nextOrderId++;
+
+            // 把每一筆訂單都存進 orders 陣列
+            orders.push({
+                id: orderId,
+                item,
+                quantity,
+                name,
+                phone,
+                address,
+                time: new Date().toLocaleString()
+            });
+
+            resultText.textContent =
+                "訂單編號：「" + orderId + "」。訂購人：「" + name + "」，電話：" + phone +
+                "。您訂購了「" + item + "」" +
+                quantity + " 件，寄送至：「" + address + "」。";
+
+            resultDiv.style.display = "block";
+        });
+
+        // 2-1. 下訂單清除按鈕邏輯
+        const clearBtn = document.getElementById("clearOrder");
+
+        clearBtn.addEventListener("click", function() {
+            form.reset();
+            resultDiv.style.display = "none";
+        });
+
+        // 3. 查詢訂單邏輯（用表格顯示多筆，含訂單編號）
+        const queryForm = document.getElementById("queryForm");
+        const queryResultDiv = document.getElementById("queryResult");
+        const queryResultText = document.getElementById("queryResultText");
+
+        queryForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const qPhone = document.getElementById("queryPhone").value;
+            const qName = document.getElementById("queryName").value;
+
+            if (!qPhone || !qName) {
+                alert("請輸入姓名與電話！");
+                return;
+            }
+
+            // 從 orders 陣列裡找出所有符合姓名+電話的訂單
+            const matchedOrders = orders.filter(o =>
+                o.phone === qPhone && o.name === qName
+            );
+
+            // 清空上一輪的結果
+            queryResultText.innerHTML = "";
+
+            if (matchedOrders.length === 0) {
+                queryResultText.textContent = "查無符合的訂單，請確認姓名與電話是否填寫正確。";
+            } else {
+                // 建立表格
+                const table = document.createElement("table");
+
+                // 表頭（多一欄「訂單編號」）
+                const thead = document.createElement("thead");
+                thead.innerHTML = `
+                    <tr>
+                        <th>訂單編號</th>
+                        <th>時間</th>
+                        <th>商品</th>
+                        <th>數量</th>
+                        <th>地址</th>
+                    </tr>
+                `;
+                table.appendChild(thead);
+
+                // 表身
+                const tbody = document.createElement("tbody");
+                matchedOrders.forEach(o => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${o.id}</td>
+                        <td>${o.time}</td>
+                        <td>${o.item}</td>
+                        <td>${o.quantity}</td>
+                        <td>${o.address}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+
+                queryResultText.appendChild(table);
+            }
+
+            queryResultDiv.style.display = "block";
+        });
+
+        // 3-1. 查詢訂單清除按鈕邏輯
+        const clearQueryBtn = document.getElementById("clearQuery");
+
+        clearQueryBtn.addEventListener("click", function() {
+            queryForm.reset();
+            queryResultDiv.style.display = "none";
+            queryResultText.innerHTML = "";
+        });
+    </script>
+</body>
+</html>
